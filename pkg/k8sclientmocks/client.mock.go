@@ -43,6 +43,20 @@ func (m *MockSnapshotMetadataClient) EXPECT() *MockSnapshotMetadataClientMockRec
 	return m.recorder
 }
 
+// DriftTestPing mocks base method.
+func (m *MockSnapshotMetadataClient) DriftTestPing(ctx context.Context) error {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "DriftTestPing", ctx)
+	ret0, _ := ret[0].(error)
+	return ret0
+}
+
+// DriftTestPing indicates an expected call of DriftTestPing.
+func (mr *MockSnapshotMetadataClientMockRecorder) DriftTestPing(ctx any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DriftTestPing", reflect.TypeOf((*MockSnapshotMetadataClient)(nil).DriftTestPing), ctx)
+}
+
 // GetMetadataAllocated mocks base method.
 func (m *MockSnapshotMetadataClient) GetMetadataAllocated(ctx context.Context, in *api.GetMetadataAllocatedRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[api.GetMetadataAllocatedResponse], error) {
 	m.ctrl.T.Helper()

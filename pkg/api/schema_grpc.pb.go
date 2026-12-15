@@ -35,6 +35,9 @@ const (
 type SnapshotMetadataClient interface {
 	GetMetadataAllocated(ctx context.Context, in *GetMetadataAllocatedRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[GetMetadataAllocatedResponse], error)
 	GetMetadataDelta(ctx context.Context, in *GetMetadataDeltaRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[GetMetadataDeltaResponse], error)
+	// DriftTestPing is a temporary method to verify the verify-mocks CI
+	// workflow catches interface changes without regeneration. Revert.
+	DriftTestPing(ctx context.Context) error
 }
 
 type snapshotMetadataClient struct {
@@ -43,6 +46,10 @@ type snapshotMetadataClient struct {
 
 func NewSnapshotMetadataClient(cc grpc.ClientConnInterface) SnapshotMetadataClient {
 	return &snapshotMetadataClient{cc}
+}
+
+func (c *snapshotMetadataClient) DriftTestPing(ctx context.Context) error {
+	return nil
 }
 
 func (c *snapshotMetadataClient) GetMetadataAllocated(ctx context.Context, in *GetMetadataAllocatedRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[GetMetadataAllocatedResponse], error) {
